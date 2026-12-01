@@ -118,6 +118,16 @@ O projeto contempla análises de desempenho logístico, controle de estoque, ava
 
 Os resultados quantitativos e os principais insights serão documentados após a validação dos dados e das regras de negócio.
 
+## Configuração local e segurança
+
+- Utilize Python e instale as dependências com `python -m pip install -r requirements.txt`.
+- Copie `.env.example` para `.env` na raiz do projeto e preencha as credenciais exclusivamente no ambiente local.
+- Crie um usuário MySQL dedicado, com permissão SELECT apenas no banco de testes `techlog_logistica`. O ETL consulta o banco e exporta arquivos locais; não necessita de permissões administrativas.
+- Configure o banco e as tabelas necessárias antes de executar `python Python_ETL/etl_techlog.py`.
+- O script carrega o arquivo local explicitamente, sem interpolar o conteúdo das variáveis. Não versione senhas nem utilize o usuário root para o ETL.
+
+O `.gitignore` bloqueia novas inclusões de arquivos de dados e exportações por padrão. Arquivos já rastreados continuam versionados: revise também alterações nesses arquivos antes de publicar. Confirme a origem e a autorização de publicação dos dados e dos relatórios, incluindo contatos e informações incorporadas em arquivos Power BI. Não publique dados operacionais reais ou credenciais sem autorização.
+
 ## 👨‍💻 Autor
 
 **Patrick do Nascimento Santos**
