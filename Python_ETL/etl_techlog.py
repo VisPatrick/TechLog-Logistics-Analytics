@@ -20,13 +20,20 @@ EXPORT_DIR.mkdir(parents=True, exist_ok=True)
 
 # CONEXÃO COM MYSQL
 
-load_dotenv()
+# Configuracao local explicita, sem interpolar caracteres da senha.
+load_dotenv(BASE_DIR / ".env", override=True, interpolate=False)
+
+required = ("DB_USER", "DB_PASSWORD", "DB_NAME")
+missing = [name for name in required if not os.getenv(name)]
+if missing:
+    raise RuntimeError("Configure as variaveis de ambiente: " + ", ".join(missing))
 
 conexao = mysql.connector.connect(
-    host=os.getenv('DB_HOST'),
-    user=os.getenv('DB_USER'),
-    password=os.getenv('DB_PASSWORD'),
-    database=os.getenv('DB_NAME')
+    host=os.getenv("DB_HOST", "localhost"),
+    port=int(os.getenv("DB_PORT", "3306")),
+    user=os.environ["DB_USER"],
+    password=os.environ["DB_PASSWORD"],
+    database=os.environ["DB_NAME"]
 )
 
 print("Conexão realizada com sucesso!")
@@ -224,4 +231,4 @@ df_top_produtos.to_csv(
     encoding='utf-8-sig'
 )
 
-print("\nArquivos CSV exportados com sucesso!")git
+print("\nArquivos CSV exportados com sucesso!")
