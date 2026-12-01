@@ -1,0 +1,31 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.log
+*.tmp
+
+# Local database files and backups
+*.bak
+*.bkp
+*.mdf
+*.ldf
+*.sql.gz
+
+# New datasets/exports require review before publication.
+# Already tracked files remain tracked.
+/Data/Raw/*
+/Data/Processed/*
+/Data/Export/*
+/Data/Private/
