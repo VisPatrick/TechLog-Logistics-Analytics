@@ -126,7 +126,7 @@ Os resultados quantitativos e os principais insights serão documentados após a
 - Configure o banco e as tabelas necessárias antes de executar `python Python_ETL/etl_techlog.py`.
 - O script carrega o arquivo local explicitamente, sem interpolar o conteúdo das variáveis. Não versione senhas nem utilize o usuário root para o ETL.
 
-O `.gitignore` bloqueia novas inclusões de arquivos de dados e exportações por padrão. Arquivos já rastreados continuam versionados: revise também alterações nesses arquivos antes de publicar. Confirme a origem e a autorização de publicação dos dados e dos relatórios, incluindo contatos e informações incorporadas em arquivos Power BI. Não publique dados operacionais reais ou credenciais sem autorização.
+O `.gitignore` bloqueia novas inclusões de arquivos de dados e exportações por padrão. Arquivos já rastreados continuam versionados: revise também alterações nesses arquivos antes de publicar. Segundo o autor, todos os dados do TechLog foram criados para fins de estudo e simulam uma operação logística fictícia. Não representam registros de uma empresa real. Antes de publicar novas bases ou relatórios, revise também os metadados e as informações incorporadas em arquivos Power BI. Não publique dados operacionais reais ou credenciais sem autorização.
 
 ## 👨‍💻 Autor
 
